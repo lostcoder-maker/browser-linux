@@ -1,30 +1,14 @@
 {
-  "name": "@tombl/linux",
-  "version": "0.0.0-cc1bf87e",
-  "description": "Low-level Linux virtual machine and virtio device primitives for JavaScript.",
+  "name": "browser-linux-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-hostable WebAssembly Linux terminal that runs in the browser.",
   "license": "MIT AND (GPL-2.0-only WITH Linux-syscall-note)",
-  "homepage": "https://linux.tombl.dev/reference/linux/",
+  "homepage": ".",
   "type": "module",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/tombl/linux.git",
-    "directory": "tools/wasm"
-  },
   "scripts": {
-    "check": "make check"
-  },
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./bytes": {
-      "types": "./dist/bytes.d.ts",
-      "default": "./dist/bytes.js"
-    }
-  },
-  "files": [
-    "dist",
-    "vmlinux.wasm"
-  ]
+    "check": "node --check config.js && node --check fetch-network.js",
+    "serve": "./scripts/serve.sh",
+    "build:initramfs": "./scripts/build-initramfs.sh"
+  }
 }

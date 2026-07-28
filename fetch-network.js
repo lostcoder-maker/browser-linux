@@ -661,8 +661,9 @@ export async function fetchInternetGateway(network, options = {}) {
     execPort: options.execPort || 8080,
     tlsLocalPort: options.tlsLocalPort || 8443,
     forceHttps: options.forceHttps !== false,
-    corsProxy: options.corsProxy !== undefined ? options.corsProxy : "https://cors-anywhere.mayx.eu.org/?",
-    dohWire: options.dohWire || "https://dns.mayx.eu.org/dns-query",
+    corsProxy: options.corsProxy !== undefined ? options.corsProxy : null,
+    dohWire: options.dohWire || "https://cloudflare-dns.com/dns-query",
+    enableJsExec: options.enableJsExec === true,
     fetch: options.fetch || fetch,
     tlsCert: tlsPair.cert,
     tlsKey: tlsPair.key,
@@ -727,7 +728,9 @@ export async function fetchInternetGateway(network, options = {}) {
   gw._http = http; // 反向代理(proxyToGuest)复用同一实例的 .fetch 客户端能力
   // 80：明文代理（forceHttps 时升级 https）；回环 https：供 443 经 forge 解密后转发
   const proxyServer = await http.serve({ port: 80 }, makeProxyHandler(gw, gw.forceHttps ? "https" : "http", 80));
-  const execServer = await http.serve({ host: gw.gatewayIp, port: gw.execPort }, execHandler);
+  const execServer = gw.enableJsExec
+    ? await http.serve({ host: gw.gatewayIp, port: gw.execPort }, execHandler)
+    : null;
   // 443 回环代理：通过注入的 X-Fetch-Abort 头找回本次客户端连接的 AbortController，
   // 客户端一断开（TLS closed/error）即可立刻取消上游 fetch。
   const tlsProxyServer = await http.serve({ host: "127.0.0.1", port: gw.tlsLocalPort }, makeProxyHandler(gw, "https", 443, {
@@ -750,7 +753,7 @@ export async function fetchInternetGateway(network, options = {}) {
   gw.close = function () {
     closed = true;
     try { proxyServer.close(); } catch { }
-    try { execServer.close(); } catch { }
+    try { if (execServer) execServer.close(); } catch { }
     try { tlsProxyServer.close(); } catch { }
     try { dnsServer.close(); } catch { }
     try { tlsListener.close(); } catch { }

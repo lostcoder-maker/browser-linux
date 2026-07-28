@@ -1,0 +1,17 @@
+#!/bin/sh
+
+cat << 'EOF'
+可用示例
+
+  uname -a                 查看内核信息
+  free -h                  查看内存
+  ip addr                  查看虚拟网卡
+  ps                       查看进程
+  wget -qO- https://...    访问允许浏览器 CORS 的 HTTPS 地址
+  httpd -h /path -p 8080   启动 HTTP 服务
+  about                    查看项目说明
+  clear                    清空终端
+
+当前根文件系统位于内存中，刷新页面后会恢复。
+页面顶部“系统状态”会访问 Linux 内部的 80 端口。
+EOF

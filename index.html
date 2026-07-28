@@ -4,17 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayx's Blog Terminal</title>
+  <title>Browser Linux Lab</title>
   <style>
     @import url(vendor/xterm/xterm.css);
 
     :root {
-      --bg: #fff;
-      --fg: #727272;
-      --heading: #222;
-      --link: #267CB9;
-      --border: #e5e5e5;
-      --code-bg: #f8f8f8;
+      --bg: #0b1020;
+      --fg: #a9b1d6;
+      --heading: #f4f7ff;
+      --link: #7aa2f7;
+      --border: #26314f;
       --term-bg: #1a1b26;
     }
 
@@ -40,7 +39,8 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 10px 20px;
+      min-height: 52px;
+      padding: 10px 18px;
       border-bottom: 1px solid var(--border);
       background: var(--bg);
     }
@@ -62,19 +62,25 @@
       margin-left: auto;
     }
 
-    .topbar nav a {
+    .topbar nav a,
+    .topbar nav button {
       font-size: 0.85rem;
       color: var(--link);
       text-decoration: none;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
     }
 
-    .topbar nav a:hover {
+    .topbar nav a:hover,
+    .topbar nav button:hover {
       text-decoration: underline;
     }
 
     .topbar .badge {
       font-size: 0.75rem;
-      color: #999;
+      color: #8b95b9;
       padding: 2px 8px;
       border: 1px solid var(--border);
       border-radius: 3px;
@@ -137,18 +143,34 @@
         opacity: 0.3;
       }
     }
+
+    @media (max-width: 640px) {
+      .topbar {
+        gap: 9px;
+        padding-inline: 12px;
+      }
+
+      .topbar .badge {
+        display: none;
+      }
+
+      .terminal-wrap #terminal {
+        right: 8px;
+        left: 8px;
+      }
+    }
   </style>
   <script src="coi-serviceworker.min.js"></script>
+  <script src="config.js"></script>
 </head>
 
 <body>
   <div class="topbar">
-    <a class="logo" href="/">Mayx's Blog</a>
-    <span class="badge">WASM Linux Terminal</span>
+    <a class="logo" id="brand" href=".">Browser Linux Lab</a>
+    <span class="badge">Linux · WebAssembly</span>
     <nav>
-      <a href="http/80/" target="_blank">Terminal Status</a>
-      <a href="/archives.html" target="_blank">Archives</a>
-      <a href="/search.html" target="_blank">Search</a>
+      <a href="http/80/" target="_blank" rel="noopener">系统状态</a>
+      <button id="restart" type="button">重新启动</button>
     </nav>
   </div>
   <div class="terminal-wrap">
@@ -162,6 +184,12 @@
     import { FitAddon, Terminal, WebglAddon } from "./vendor/xterm/dist.js";
     import { consoleDevice, entropyDevice, spawnMachine, ethernetDevice, ethernetNetwork } from "./dist/index.js";
     import { fetchInternetGateway, proxyToGuest } from "./fetch-network.js";
+
+    const appConfig = window.WEBLINUX_CONFIG || {};
+    const brand = appConfig.brand || "Browser Linux Lab";
+    document.title = appConfig.title || brand;
+    document.getElementById("brand").textContent = brand;
+    document.getElementById("restart").addEventListener("click", () => location.reload());
 
     // 反向代理需要的全局状态，提前声明以便下面的 message 监听器(在初始化前就绑定)可访问。
     let gateway = null;       // fetchInternetGateway 返回的网关实例
@@ -307,9 +335,11 @@
         gatewayMac: "ca:fe:ba:be:07:28",
         syntheticIp: "203.0.113.1",
         forceHttps: true, // 客户机用 http 发起时，网关自动升级为 https 去取
-        execPort: 20728, // 在网关 IP 上提供 jsexec HTTP 服务(客户机 `jsexec` 命令用)
+        corsProxy: Object.hasOwn(appConfig, "corsProxy") ? appConfig.corsProxy : null,
+        dohWire: appConfig.dohWire || "https://cloudflare-dns.com/dns-query",
+        enableJsExec: appConfig.enableJsExec === true,
         fetch: (...args) => fetch(...args), // 浏览器原生 fetch，代理到真实网络
-        debug: false
+        debug: appConfig.debug === true
       });
     } catch (err) {
       gatewayError = String(err && err.message ? err.message : err);

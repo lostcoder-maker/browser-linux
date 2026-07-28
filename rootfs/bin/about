@@ -1,0 +1,15 @@
+#!/bin/sh
+
+cat << 'EOF'
+Browser Linux Lab
+
+这是一个真正运行在浏览器内的 WebAssembly Linux。
+内核、BusyBox 和文件系统都在当前标签页中运行；刷新页面会重置环境。
+
+网络说明：
+  - 默认通过浏览器 fetch 发起 HTTPS 请求
+  - 只允许目标服务器明确开放 CORS 的跨域请求
+  - DNS 默认使用 Cloudflare DNS-over-HTTPS
+
+输入 help 查看可用示例。
+EOF
