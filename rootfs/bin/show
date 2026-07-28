@@ -1,0 +1,32 @@
+#!/bin/sh
+
+if [ -z "$1" ]; then
+  echo "用法：show N" >&2
+  exit 1
+fi
+
+INDEX_FILE=/tmp/blog-posts
+if [ ! -s "$INDEX_FILE" ]; then
+  if ! wget -qO "$INDEX_FILE" "${BLOG_BASE_URL}/posts.txt"; then
+    echo "无法读取文章列表" >&2
+    exit 1
+  fi
+fi
+
+line=$(awk -F '|' -v wanted="$1" '$1 == wanted { print; exit }' "$INDEX_FILE")
+if [ -z "$line" ]; then
+  echo "找不到第 $1 篇文章，请先运行 posts" >&2
+  exit 1
+fi
+
+slug=$(echo "$line" | cut -d '|' -f 3)
+title=$(echo "$line" | cut -d '|' -f 4-)
+echo "============================================================"
+echo "$title"
+echo "============================================================"
+echo ""
+wget -qO - "${BLOG_BASE_URL}/posts/${slug}.md" || {
+  echo "文章读取失败" >&2
+  exit 1
+}
+echo ""

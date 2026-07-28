@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "browser-linux-lab",
+    "title": "把 Linux 放进浏览器",
+    "date": "2026-07-28",
+    "summary": "拆解这个 WebAssembly Linux 实验：内核运行在哪里，网络如何穿过浏览器，以及为什么它不是一台云服务器。",
+    "tags": ["Linux", "WebAssembly"],
+    "readingTime": "4 分钟"
+  },
+  {
+    "slug": "hello-world",
+    "title": "你好，世界。这是第一篇。",
+    "date": "2026-07-28",
+    "summary": "关于这个博客会记录什么，以及为什么我想把普通写作和可运行的技术实验放在一起。",
+    "tags": ["随笔"],
+    "readingTime": "2 分钟"
+  }
+]

@@ -7,8 +7,9 @@
   "homepage": ".",
   "type": "module",
   "scripts": {
-    "check": "node --check config.js && node --check fetch-network.js",
+    "check": "node --check site-config.js && node --check blog.js && node --check linux/config.js && node --check linux/fetch-network.js && node --check scripts/new-post.mjs",
     "serve": "./scripts/serve.sh",
-    "build:initramfs": "./scripts/build-initramfs.sh"
+    "build:initramfs": "./scripts/build-initramfs.sh",
+    "new:post": "node scripts/new-post.mjs"
   }
 }

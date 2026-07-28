@@ -1,0 +1,16 @@
+#!/bin/sh
+
+INDEX_FILE=/tmp/blog-posts
+INDEX_URL="${BLOG_BASE_URL}/posts.txt"
+
+if ! wget -qO "$INDEX_FILE" "$INDEX_URL"; then
+  echo "无法读取文章列表：$INDEX_URL" >&2
+  exit 1
+fi
+
+printf '%-4s %-12s %s\n' "编号" "日期" "标题"
+printf '%-4s %-12s %s\n' "----" "------------" "------------------------------"
+while IFS='|' read -r number date slug title; do
+  [ -n "$number" ] || continue
+  printf '%-4s %-12s %s\n' "$number" "$date" "$title"
+done < "$INDEX_FILE"

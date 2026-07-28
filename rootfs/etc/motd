@@ -2,5 +2,4 @@
   Browser Linux Lab
   Linux kernel compiled to WebAssembly
 
-  输入 help 查看示例。
-
+  输入 help 查看系统示例，输入 blog 查看博客命令。

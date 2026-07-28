@@ -1,0 +1,19 @@
+#!/bin/sh
+
+if [ -z "$1" ]; then
+  echo "用法：open N" >&2
+  exit 1
+fi
+
+INDEX_FILE=/tmp/blog-posts
+if [ ! -s "$INDEX_FILE" ]; then
+  wget -qO "$INDEX_FILE" "${BLOG_BASE_URL}/posts.txt" || exit 1
+fi
+
+slug=$(awk -F '|' -v wanted="$1" '$1 == wanted { print $3; exit }' "$INDEX_FILE")
+if [ -z "$slug" ]; then
+  echo "找不到第 $1 篇文章，请先运行 posts" >&2
+  exit 1
+fi
+
+echo "${BLOG_BASE_URL}/post.html?slug=${slug}"

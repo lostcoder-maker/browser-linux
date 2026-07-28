@@ -10,6 +10,7 @@ cat << 'EOF'
   wget -qO- https://...    访问允许浏览器 CORS 的 HTTPS 地址
   httpd -h /path -p 8080   启动 HTTP 服务
   about                    查看项目说明
+  blog                     查看终端博客命令
   clear                    清空终端
 
 当前根文件系统位于内存中，刷新页面后会恢复。
