@@ -1,13 +1,13 @@
 {
-  "name": "browser-linux-lab",
+  "name": "lostcoder-linux-blog",
   "version": "0.1.0",
   "private": true,
-  "description": "A self-hostable WebAssembly Linux terminal that runs in the browser.",
+  "description": "A Markdown blog whose interface is a WebAssembly Linux terminal.",
   "license": "MIT AND (GPL-2.0-only WITH Linux-syscall-note)",
   "homepage": ".",
   "type": "module",
   "scripts": {
-    "check": "node --check site-config.js && node --check blog.js && node --check linux/config.js && node --check linux/fetch-network.js && node --check scripts/new-post.mjs",
+    "check": "node --check config.js && node --check fetch-network.js && node --check scripts/new-post.mjs",
     "serve": "./scripts/serve.sh",
     "build:initramfs": "./scripts/build-initramfs.sh",
     "new:post": "node scripts/new-post.mjs"

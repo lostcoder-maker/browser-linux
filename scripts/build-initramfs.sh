@@ -4,8 +4,8 @@ set -eu
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PROJECT_DIR=$(dirname -- "$SCRIPT_DIR")
 ROOTFS_DIR="$PROJECT_DIR/rootfs"
-OUTPUT="$PROJECT_DIR/linux/initramfs.cpio"
-TEMP_OUTPUT="$PROJECT_DIR/linux/initramfs.cpio.tmp"
+OUTPUT="$PROJECT_DIR/initramfs.cpio"
+TEMP_OUTPUT="$PROJECT_DIR/initramfs.cpio.tmp"
 
 if [ ! -x "$ROOTFS_DIR/init" ] || [ ! -x "$ROOTFS_DIR/bin/busybox" ]; then
   echo "rootfs is incomplete: expected executable init and bin/busybox" >&2

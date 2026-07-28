@@ -16,4 +16,4 @@ if [ -z "$slug" ]; then
   exit 1
 fi
 
-echo "${BLOG_BASE_URL}/post.html?slug=${slug}"
+echo "${BLOG_BASE_URL}/posts/${slug}.md"

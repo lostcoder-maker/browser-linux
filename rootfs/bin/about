@@ -1,15 +1,16 @@
 #!/bin/sh
 
 cat << 'EOF'
-Browser Linux Lab
+LostCoder Linux Blog
 
-这是一个真正运行在浏览器内的 WebAssembly Linux。
-内核、BusyBox 和文件系统都在当前标签页中运行；刷新页面会重置环境。
+这是一个以 WebAssembly Linux 终端作为唯一界面的 Markdown 博客。
+内核、BusyBox、文件系统和阅读命令都在当前标签页中运行。
+文章保存在 GitHub 仓库的 posts/ 目录，推送后由 GitHub Pages 发布。
 
 网络说明：
   - 默认通过浏览器 fetch 发起 HTTPS 请求
   - 只允许目标服务器明确开放 CORS 的跨域请求
   - DNS 默认使用 Cloudflare DNS-over-HTTPS
 
-输入 help 查看系统示例，输入 blog 查看博客命令。
+输入 posts 查看文章列表，输入 show N 阅读文章。
 EOF

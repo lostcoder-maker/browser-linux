@@ -7,12 +7,14 @@ chmod 1777 /tmp
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mount -t devtmpfs devtmpfs /dev
-hostname Browser-Linux
+hostname Linux-Blog
 export PS1='\[\e[32m\]╭─\[\e[1;32m\]\u@\h \[\e[0m\][\A] \[\e[1;31m\][\[\e[33m\]\w\[\e[1;31m\]]\n\[\e[0;32m\]╰─\[\e[0m\]\$ '
 export TZ=CST-8
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin
 export HOME=/root
-export BLOG_BASE_URL="${BLOG_BASE_URL:-https://lostcoder-maker.github.io/browser-linux}"
+# Guest HTTPS validation is intentionally minimal. The browser gateway follows
+# this HTTP URL's redirect to GitHub Pages over HTTPS and returns the body.
+export BLOG_BASE_URL="${BLOG_BASE_URL:-http://lostcoder-maker.github.io/browser-linux}"
 
 ip link set lo up
 ifc=$(ls /sys/class/net 2>/dev/null | grep -v '^lo$' | head -n1)

@@ -1,5 +1,7 @@
 
-  Browser Linux Lab
-  Linux kernel compiled to WebAssembly
+  LostCoder Linux Blog
+  A Markdown blog running inside WebAssembly Linux
 
-  输入 help 查看系统示例，输入 blog 查看博客命令。
+  posts       列出全部文章
+  show N      阅读第 N 篇文章
+  blog        查看博客命令

@@ -1,9 +1,9 @@
-// Browser Linux Lab runtime configuration.
+// LostCoder Linux Blog runtime configuration.
 // This file is deliberately separate so a deployment can change networking
 // without rebuilding the kernel or initramfs.
 window.WEBLINUX_CONFIG = {
-  brand: "Browser Linux Lab",
-  title: "Browser Linux Lab · Linux in your browser",
+  brand: "LostCoder Linux Blog",
+  title: "LostCoder Linux Blog · Terminal",
 
   // Direct fetch is attempted first. Keep null for the safest default.
   // To support websites without CORS, point this at your own restricted
