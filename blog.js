@@ -1,6 +1,17 @@
 const config = window.BLOG_CONFIG || {};
 const page = document.body.dataset.page;
 
+async function retireLegacyRootWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  const rootScope = new URL("./", location.href).href;
+  const registrations = await navigator.serviceWorker.getRegistrations();
+  await Promise.all(
+    registrations
+      .filter((registration) => registration.scope === rootScope)
+      .map((registration) => registration.unregister()),
+  );
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -234,6 +245,7 @@ async function renderPost(posts) {
 }
 
 async function init() {
+  retireLegacyRootWorker().catch(() => {});
   applyConfig();
   try {
     const posts = await loadPosts();
