@@ -1,2 +1,7 @@
 #!/bin/sh
-exec posts "$@"
+
+if [ -z "$1" ]; then
+  exec posts
+fi
+
+exec show "$1"

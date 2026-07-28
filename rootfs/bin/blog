@@ -3,13 +3,14 @@
 cat << 'EOF'
 LostCoder Linux Blog · 终端阅读
 
-  posts       列出全部文章
-  list        posts 的别名
-  show N      在终端阅读第 N 篇 Markdown
+  list        列出全部文章
+  list N      在终端阅读第 N 篇 Markdown
+  posts       list 的别名
+  show N      list N 的兼容命令
   open N      显示第 N 篇文章的 Markdown 地址
 
 示例：
 
-  posts
-  show 1
+  list
+  list 1
 EOF

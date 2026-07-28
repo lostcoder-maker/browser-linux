@@ -2,6 +2,6 @@
   LostCoder Linux Blog
   A Markdown blog running inside WebAssembly Linux
 
-  posts       列出全部文章
-  show N      阅读第 N 篇文章
+  list        列出全部文章
+  list N      阅读第 N 篇文章
   blog        查看博客命令

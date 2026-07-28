@@ -12,5 +12,5 @@ LostCoder Linux Blog
   - 只允许目标服务器明确开放 CORS 的跨域请求
   - DNS 默认使用 Cloudflare DNS-over-HTTPS
 
-输入 posts 查看文章列表，输入 show N 阅读文章。
+输入 list 查看文章列表，输入 list N 阅读文章。
 EOF

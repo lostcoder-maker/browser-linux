@@ -323,7 +323,7 @@
       async write(chunk) { await enqueueWrite(chunk); }
     });
 
-    const initcpio = await fetch("initramfs.cpio?v=linux-blog-v1").then((res) => res.ok ? res.arrayBuffer() : null);
+    const initcpio = await fetch("initramfs.cpio?v=linux-blog-v2").then((res) => res.ok ? res.arrayBuffer() : null);
     if (!initcpio) {
       term.write("\x1b[31mFailed to fetch initramfs\x1b[0m\n");
       setStatus("failed", "no initramfs");

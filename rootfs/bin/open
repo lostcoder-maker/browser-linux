@@ -12,7 +12,7 @@ fi
 
 slug=$(awk -F '|' -v wanted="$1" '$1 == wanted { print $3; exit }' "$INDEX_FILE")
 if [ -z "$slug" ]; then
-  echo "找不到第 $1 篇文章，请先运行 posts" >&2
+  echo "找不到第 $1 篇文章，请先运行 list" >&2
   exit 1
 fi
 

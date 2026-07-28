@@ -4,8 +4,8 @@
 访客打开首页后，在 Linux 中使用命令阅读 Markdown 文章：
 
 ```sh
-posts
-show 1
+list
+list 1
 blog
 ```
 
@@ -39,7 +39,7 @@ git commit -m "Publish my first post"
 git push origin HEAD:main
 ```
 
-GitHub Pages 构建完成后，访客运行 `posts` 和 `show N` 就能读到新文章。
+GitHub Pages 构建完成后，访客运行 `list` 和 `list N` 就能读到新文章。
 
 ## 个性化
 
